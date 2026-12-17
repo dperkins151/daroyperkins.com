@@ -99,7 +99,7 @@
         if (left + cardW > wrap.clientWidth - 12) left = (wx / 100) * wrap.clientWidth - cardW - 18;
         if (left < 12) left = 12;
         var top = (wy / 100) * wrap.clientHeight - 40;
-        top = Math.max(12, Math.min(top, wrap.clientHeight - 290));
+        top = Math.max(12, Math.min(top, wrap.clientHeight - card.offsetHeight - 12));
         card.style.left = left + "px";
         card.style.top = top + "px";
       });
