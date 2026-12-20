@@ -435,6 +435,31 @@
 </footer>
 
 <script src="upgrade.js"></script>
+<script>
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var ZOOM = 2;
+  document.querySelectorAll('.job-photo .photo-frame').forEach(function (frame) {
+    var img = frame.querySelector('img');
+    if (!img) return;
+    var lens = document.createElement('span');
+    lens.className = 'photo-lens';
+    frame.appendChild(lens);
+    frame.addEventListener('mousemove', function (e) {
+      var r = frame.getBoundingClientRect();
+      var x = e.clientX - r.left;
+      var y = e.clientY - r.top;
+      var lw = lens.offsetWidth;
+      var lh = lens.offsetHeight;
+      lens.style.left = (x - lw / 2) + 'px';
+      lens.style.top = (y - lh / 2) + 'px';
+      lens.style.backgroundImage = 'url("' + img.currentSrc + '")';
+      lens.style.backgroundSize = (r.width * ZOOM) + 'px ' + (r.height * ZOOM) + 'px';
+      lens.style.backgroundPosition = (-(x * ZOOM - lw / 2)) + 'px ' + (-(y * ZOOM - lh / 2)) + 'px';
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
